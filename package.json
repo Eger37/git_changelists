@@ -11,7 +11,8 @@
     "Other"
   ],
   "activationEvents": [
-    "onStartupFinished"
+    "onFileSystem:file",
+    "workspaceContains:.git"
   ],
   "main": "./out/extension.js",
   "contributes": {
