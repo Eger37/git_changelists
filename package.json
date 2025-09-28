@@ -1,0 +1,146 @@
+{
+  "name": "git-changelists",
+  "displayName": "Git Changelists",
+  "description": "Multiple changelist support for Git in VS Code, similar to PyCharm",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitChangelists.createChangelist",
+        "title": "Create Changelist",
+        "category": "Git Changelists"
+      },
+      {
+        "command": "gitChangelists.addToChangelist",
+        "title": "Add to Changelist",
+        "category": "Git Changelists"
+      },
+      {
+        "command": "gitChangelists.removeFromChangelist",
+        "title": "Remove from Changelist",
+        "category": "Git Changelists"
+      },
+      {
+        "command": "gitChangelists.commitChangelist",
+        "title": "Commit Changelist",
+        "category": "Git Changelists"
+      },
+      {
+        "command": "gitChangelists.deleteChangelist",
+        "title": "Delete Changelist",
+        "category": "Git Changelists"
+      },
+      {
+        "command": "gitChangelists.renameChangelist",
+        "title": "Rename Changelist",
+        "category": "Git Changelists"
+      }
+    ],
+    "views": {
+      "scm": [
+        {
+          "id": "gitChangelists",
+          "name": "Git Changelists",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceScheme == file",
+          "command": "gitChangelists.addToChangelist",
+          "group": "7_modification"
+        }
+      ],
+      "scm/resourceGroup/context": [
+        {
+          "command": "gitChangelists.addToChangelist",
+          "when": "scmProvider == git",
+          "group": "inline"
+        }
+      ],
+      "scm/resource/context": [
+        {
+          "command": "gitChangelists.addToChangelist",
+          "when": "scmProvider == git",
+          "group": "inline"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitChangelists.createChangelist",
+          "when": "view == gitChangelists",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitChangelists.commitChangelistFromMenu",
+          "when": "view == gitChangelists && viewItem == changelist",
+          "group": "changelist@1"
+        },
+        {
+          "command": "gitChangelists.renameChangelistFromMenu",
+          "when": "view == gitChangelists && viewItem == changelist",
+          "group": "changelist@2"
+        },
+        {
+          "command": "gitChangelists.deleteChangelistFromMenu",
+          "when": "view == gitChangelists && viewItem == changelist",
+          "group": "changelist@3"
+        },
+        {
+          "command": "gitChangelists.removeFromChangelistFromMenu",
+          "when": "view == gitChangelists && viewItem == changelistFile",
+          "group": "file@1"
+        },
+        {
+          "command": "gitChangelists.moveToChangelistFromMenu",
+          "when": "view == gitChangelists && viewItem == changelistFile",
+          "group": "file@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eger37/git_changelists.git"
+  },
+  "keywords": [
+    "git",
+    "changelist",
+    "scm",
+    "version control",
+    "pycharm"
+  ],
+  "author": "",
+  "license": "MIT"
+}
